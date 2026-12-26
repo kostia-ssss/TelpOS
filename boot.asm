@@ -1,5 +1,7 @@
 section .text
 global efi_main
+extern init_framebuffer
+extern put_pixel
 
 efi_main:
     push rbx
@@ -7,8 +9,9 @@ efi_main:
     push r12
     push r13
     push r14
+    push r15
 
-    sub rsp, 32
+    sub rsp, 40
     mov rax, rdx
     mov r12, rdx
 
@@ -41,6 +44,20 @@ efi_main:
         mov rax, [rbx + 0x18] ; fb adress 
         mov ecx, [r14 + 0x04] ; width
         mov edx, [r14 + 0x08] ; height
+
+        mov r15, rax    ; saving framebuffer
+        mov r10, rcx    ; saving width
+        mov r11, rdx    ; saving height
+
+        mov rcx, r15    ; argument 1: framebuffer
+        mov edx, r10d   ; argument 2: width
+        mov r8d, r11d   ; argument 3: height
+        call init_framebuffer
+
+        mov rcx, 100
+        mov rdx, 100
+        mov r8, 0x00FFFFFF
+        call put_pixel
         jmp $
 
     failure:
@@ -49,8 +66,9 @@ efi_main:
         lea rdx, [rel failure_message]
         call rdi
         jmp $
-    ; add rsp, 32
+    ; add rsp, 40
     
+    ; pop r15
     ; pop r14
     ; pop r13
     ; pop r12
