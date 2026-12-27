@@ -1,7 +1,7 @@
 section .text
 global efi_main
 extern init_framebuffer
-extern put_pixel
+extern kernel_main
 
 efi_main:
     push rbx
@@ -44,6 +44,7 @@ efi_main:
         mov rax, [rbx + 0x18] ; fb adress 
         mov ecx, [r14 + 0x04] ; width
         mov edx, [r14 + 0x08] ; height
+        mov r9d, [r14 + 0x20] ; pixels per scan line
 
         mov r15, rax    ; saving framebuffer
         mov r10, rcx    ; saving width
@@ -54,10 +55,7 @@ efi_main:
         mov r8d, r11d   ; argument 3: height
         call init_framebuffer
 
-        mov rcx, 100
-        mov rdx, 100
-        mov r8, 0x00FFFFFF
-        call put_pixel
+        call kernel_main
         jmp $
 
     failure:
