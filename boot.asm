@@ -54,7 +54,8 @@ efi_main:
         mov edx, r10d   ; argument 2: width
         mov r8d, r11d   ; argument 3: height
         call init_framebuffer
-
+        
+        mov rcx, r12
         call kernel_main
         jmp $
 
