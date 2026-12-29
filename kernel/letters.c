@@ -1,3 +1,5 @@
+#include "letters.h"
+
 const unsigned char letters[95][8] = {
     // 32: SPACE
     {

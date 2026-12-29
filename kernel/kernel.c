@@ -1,0 +1,77 @@
+#include <stddef.h>
+#include "../uefi.h"
+#include "text.h"
+#include "draw.h"
+
+UINTN total_usable_pages;
+
+void kernel_main(struct EFI_SYSTEM_TABLE *efi_system_table, EFI_HANDLE image_handle)
+{
+    struct EFI_BOOT_SERVICES *boot_services = efi_system_table->BootServices;
+    EFI_GET_MEMORY_MAP get_memory_map = boot_services->GetMemoryMap;
+    EFI_EXIT_BOOT_SERVICES exit_boot_services = boot_services->ExitBootServices;
+    int boot_services_exited = 0;
+    if (get_memory_map != NULL && exit_boot_services != NULL)
+    {
+        EFI_ALLOCATE_PAGES allocate_pages = boot_services->AllocatePages;
+        UINTN memory_map_size = 0;
+        UINTN map_key = 0;
+        UINTN descriptor_size = 0;
+        UINT32 descriptor_version = 0;
+        EFI_STATUS status;
+        status = get_memory_map(&memory_map_size, NULL, &map_key, &descriptor_size, &descriptor_version);
+
+        if (status == EFI_BUFFER_TOO_SMALL && allocate_pages != NULL)
+        {
+            UINTN memory_map_pages = (memory_map_size + EFI_PAGE_SIZE - 1) / EFI_PAGE_SIZE + 1;
+            EFI_PHYSICAL_ADDRESS memory_map_address = 0;
+            status = allocate_pages(AllocateAnyPages, EfiLoaderData, memory_map_pages, &memory_map_address);
+
+            if (status == EFI_SUCCESS)
+            {
+                memory_map_size = memory_map_pages * EFI_PAGE_SIZE;
+                struct EFI_MEMORY_DESCRIPTOR *memory_map = (struct EFI_MEMORY_DESCRIPTOR *)(UINTN)memory_map_address;
+                status = get_memory_map(&memory_map_size, memory_map, &map_key, &descriptor_size, &descriptor_version);
+
+                if (status == EFI_SUCCESS)
+                {
+                    if (descriptor_size != 0 && descriptor_size >= sizeof(struct EFI_MEMORY_DESCRIPTOR)) { 
+                        UINTN descriptor_count = memory_map_size / descriptor_size;
+                        total_usable_pages = 0;
+                        for (UINTN i = 0; i < descriptor_count; i++)
+                        {
+                            struct EFI_MEMORY_DESCRIPTOR *descriptor =
+                                (struct EFI_MEMORY_DESCRIPTOR *)(
+                                    (unsigned char *)memory_map + i * descriptor_size
+                                );
+                            if (descriptor->Type == EfiConventionalMemory)
+                            {
+                                total_usable_pages += descriptor->NumberOfPages;
+                            }
+                        }
+                        UINTN bytes = total_usable_pages * 4096;
+                        status = exit_boot_services(image_handle, map_key);
+                        if (status == EFI_SUCCESS)
+                        {
+                            boot_services_exited = 1;
+                        }
+                    }
+                }
+                else if (status == EFI_BUFFER_TOO_SMALL)
+                {
+
+                }
+            }
+        }
+    }
+
+    clear_screen(0x00000000);
+    if (boot_services_exited)
+    {
+        draw_string(100, 100, "Welcome to TelpOS!", 0x00FFFFFF, 3);
+    }
+    else
+    {
+        draw_circle(100, 100, 50, 0x00FF0000);
+    }
+}
