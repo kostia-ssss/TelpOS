@@ -12,6 +12,7 @@ efi_main:
     push r15
 
     sub rsp, 40
+    mov [rsp+32], rcx
     mov rax, rdx
     mov r12, rdx
 
@@ -56,6 +57,7 @@ efi_main:
         call init_framebuffer
         
         mov rcx, r12
+        mov rdx, [rsp+32]
         call kernel_main
         jmp $
 

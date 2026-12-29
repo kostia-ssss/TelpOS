@@ -171,11 +171,13 @@ void clear_screen(unsigned int color)
     }
 }
 
-void kernel_main(struct EFI_SYSTEM_TABLE *efi_system_table)
+void kernel_main(struct EFI_SYSTEM_TABLE *efi_system_table, EFI_HANDLE image_handle)
 {
     struct EFI_BOOT_SERVICES *boot_services = efi_system_table->BootServices;
     EFI_GET_MEMORY_MAP get_memory_map = boot_services->GetMemoryMap;
-    if (get_memory_map != NULL)
+    EFI_EXIT_BOOT_SERVICES exit_boot_services = boot_services->ExitBootServices;
+    int boot_services_exited = 0;
+    if (get_memory_map != NULL && exit_boot_services != NULL)
     {
         EFI_ALLOCATE_PAGES allocate_pages = boot_services->AllocatePages;
         UINTN memory_map_size = 0;
@@ -214,6 +216,11 @@ void kernel_main(struct EFI_SYSTEM_TABLE *efi_system_table)
                             }
                         }
                         UINTN bytes = total_usable_pages * 4096;
+                        status = exit_boot_services(image_handle, map_key);
+                        if (status == EFI_SUCCESS)
+                        {
+                            boot_services_exited = 1;
+                        }
                     }
                 }
                 else if (status == EFI_BUFFER_TOO_SMALL)
@@ -225,5 +232,12 @@ void kernel_main(struct EFI_SYSTEM_TABLE *efi_system_table)
     }
 
     clear_screen(0x00000000);
-    draw_circle(100, 100, 50, 0x00FF0000);
+    if (boot_services_exited == 1)
+    {
+        draw_circle(100, 100, 50, 0x0000FF00);
+    }
+    else 
+    {
+        draw_circle(100, 100, 50, 0x00FF0000);
+    }
 }

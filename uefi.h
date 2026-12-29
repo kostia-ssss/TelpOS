@@ -59,6 +59,7 @@ typedef EFI_STATUS (*EFI_ALLOCATE_PAGES)(EFI_ALLOCATE_TYPE Type, EFI_MEMORY_TYPE
 typedef EFI_STATUS (*EFI_FREE_PAGES)(EFI_PHYSICAL_ADDRESS Memory, UINTN Pages);
 typedef EFI_STATUS (*EFI_GET_MEMORY_MAP)(UINTN *MemoryMapSize, struct EFI_MEMORY_DESCRIPTOR *MemoryMap, 
                     UINTN *MapKey, UINTN *DescriptorSize, UINT32 *DescriptorVersion);
+typedef EFI_STATUS (*EFI_EXIT_BOOT_SERVICES)(EFI_HANDLE ImageHandle, UINTN MapKey);
 
 struct EFI_BOOT_SERVICES
 {
@@ -68,6 +69,8 @@ struct EFI_BOOT_SERVICES
     EFI_ALLOCATE_PAGES AllocatePages;
     EFI_FREE_PAGES FreePages;
     EFI_GET_MEMORY_MAP GetMemoryMap;
+    UINTN Reserved[21];
+    EFI_EXIT_BOOT_SERVICES ExitBootServices;
 };
 
 _Static_assert(
@@ -112,5 +115,9 @@ _Static_assert(
 );
 _Static_assert(
     sizeof(struct EFI_MEMORY_DESCRIPTOR) == 40,
+    "Incorrect FirmwareVendor offset"
+);
+_Static_assert(
+    offsetof(struct EFI_BOOT_SERVICES, ExitBootServices) == 0xE8,
     "Incorrect FirmwareVendor offset"
 );
