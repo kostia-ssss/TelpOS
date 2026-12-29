@@ -1,3 +1,6 @@
+#ifndef UEFI_H
+#define UEFI_H
+
 #include <stddef.h>
 
 typedef unsigned long long UINT64;
@@ -121,3 +124,5 @@ _Static_assert(
     offsetof(struct EFI_BOOT_SERVICES, ExitBootServices) == 0xE8,
     "Incorrect FirmwareVendor offset"
 );
+
+#endif

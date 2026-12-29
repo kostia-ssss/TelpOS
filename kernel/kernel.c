@@ -2,6 +2,7 @@
 #include "../uefi.h"
 #include "text.h"
 #include "draw.h"
+#include "colors.h"
 
 UINTN total_usable_pages;
 
@@ -68,10 +69,11 @@ void kernel_main(struct EFI_SYSTEM_TABLE *efi_system_table, EFI_HANDLE image_han
     clear_screen(0x00000000);
     if (boot_services_exited)
     {
-        draw_string(100, 100, "Welcome to TelpOS!", 0x00FFFFFF, 3);
+        print_ln("Welcome to TelpOS!");
+        debug("Successfully exited Boot Services", "INIT", GREEN);
     }
     else
     {
-        draw_circle(100, 100, 50, 0x00FF0000);
+        debug("Exited Boot Services", "INIT", RED);
     }
 }

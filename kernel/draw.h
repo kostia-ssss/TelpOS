@@ -1,3 +1,6 @@
+#ifndef DRAW_H
+#define DRAW_H
+
 #include <stddef.h>
 
 void init_framebuffer(unsigned int *fb, unsigned int width, unsigned int height, unsigned int px_per_scanline);
@@ -11,3 +14,5 @@ void plot_circle_lines(int cx, int cy, int x, int y, unsigned int color);
 void draw_circle_outline(unsigned int cx, unsigned int cy, unsigned int r, unsigned int color);
 void draw_circle(unsigned int cx, unsigned int cy, unsigned int r, unsigned int color);
 void clear_screen(unsigned int color);
+
+#endif
