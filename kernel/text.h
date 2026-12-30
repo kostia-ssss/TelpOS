@@ -18,5 +18,6 @@ void print_ln_color(const char *text, unsigned int color);
 void debug(const char *message, const char *caption, unsigned int color);
 void new_line(void);
 void backspace(void);
+void clear(void);
 
 #endif

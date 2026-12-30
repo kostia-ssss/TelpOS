@@ -97,3 +97,10 @@ void debug(const char *message, const char *caption, unsigned int color)
     print_color("] ", color);
     print_ln_color(message, color);
 }
+
+void clear(void)
+{
+    clear_screen(BLACK);
+    cursor_x = 0;
+    cursor_y = 0;
+}

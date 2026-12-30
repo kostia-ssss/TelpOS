@@ -42,7 +42,26 @@ void shell_parse_command(const char *command)
     if (string_compare(command, "") == 0) return;
     else if (string_compare(command, "help") == 0)
     {
-        print_ln("Available commands: help");
+        print_ln("Available commands: ");
+        print_ln("help");
+        print_ln("version");
+        print_ln("clear");
+        print_ln("about");
+    }
+    else if (string_compare(command, "version") == 0)
+    {
+        print_ln("Version: 0.3.1 Last updated: 30.12.2026");
+    }
+    else if (string_compare(command, "about") == 0)
+    {
+        print_ln("TelpOS");
+        print_ln("User controls own system, not system user.");
+        print_ln("A custom operating system written in C.");
+    }
+    
+    else if (string_compare(command, "clear") == 0)
+    {
+        clear();
     }
     else
     {
