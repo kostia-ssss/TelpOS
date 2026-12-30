@@ -5,7 +5,7 @@ int cursor_y = 0;
 int letter_width = 8;
 int letter_height = 8;
 int letter_scale = 3;
-int max_cursor_x = 40;
+int max_cursor_x = 50;
 
 void draw_glyph(unsigned int x, unsigned int y,
                 const unsigned char glyph[8],
@@ -37,7 +37,7 @@ void draw_string(unsigned int x, unsigned int y, const char *text, unsigned int 
     }
 }
 
-void new_line()
+void new_line(void)
 {
     cursor_x = 0;
     cursor_y++;
@@ -80,6 +80,14 @@ void print_ln_color(const char *text, unsigned int color)
 void print_ln(const char *text)
 {
     print_ln_color(text, 0xFFFFFF);
+}
+
+void backspace(void)
+{
+    if (cursor_x <= 0) return;
+    cursor_x--;
+    draw_rect(cursor_x * letter_width * letter_scale, cursor_y * letter_height * letter_scale, 
+              letter_width * letter_scale, letter_height * letter_scale, BLACK);
 }
 
 void debug(const char *message, const char *caption, unsigned int color)

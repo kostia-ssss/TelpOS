@@ -21,8 +21,17 @@ if ($LASTEXITCODE -ne 0) { exit 1 }
 & $CLANG -target x86_64-pc-win32-coff -ffreestanding -fno-stack-protector -mno-red-zone -c kernel/text.c -o text.obj
 if ($LASTEXITCODE -ne 0) { exit 1 }
 
+& $CLANG -target x86_64-pc-win32-coff -ffreestanding -fno-stack-protector -mno-red-zone -c kernel/input/io.c -o io.obj
+if ($LASTEXITCODE -ne 0) { exit 1 }
+
+& $CLANG -target x86_64-pc-win32-coff -ffreestanding -fno-stack-protector -mno-red-zone -c kernel/input/keyboard.c -o keyboard.obj
+if ($LASTEXITCODE -ne 0) { exit 1 }
+
+& $CLANG -target x86_64-pc-win32-coff -ffreestanding -fno-stack-protector -mno-red-zone -c kernel/input/input_handler.c -o input_handler.obj
+if ($LASTEXITCODE -ne 0) { exit 1 }
+
 # Link
-& $LLD /subsystem:efi_application /entry:efi_main /out:BOOTX64.EFI boot.obj kernel.obj draw.obj text.obj letters.obj
+& $LLD /subsystem:efi_application /entry:efi_main /out:BOOTX64.EFI boot.obj kernel.obj draw.obj text.obj letters.obj keyboard.obj io.obj input_handler.obj
 
 # Copy
 Copy-Item ".\BOOTX64.EFI" ".\build\EFI\BOOT\BOOTX64.EFI" -Force

@@ -3,6 +3,7 @@
 #include "text.h"
 #include "draw.h"
 #include "colors.h"
+#include "input/input_handler.h"
 
 UINTN total_usable_pages;
 
@@ -70,10 +71,16 @@ void kernel_main(struct EFI_SYSTEM_TABLE *efi_system_table, EFI_HANDLE image_han
     if (boot_services_exited)
     {
         print_ln("Welcome to TelpOS!");
-        debug("Successfully exited Boot Services", "INIT", GREEN);
+        debug("Successfully exited Boot Services", "SYSTEM", BLUE);
+        debug("Initialized keyboard input", "SYSTEM", BLUE);
+
+        while (1)
+        {
+            input_handler_update();
+        }
     }
     else
     {
-        debug("Exited Boot Services", "INIT", RED);
+        debug("Failed exiting Boot Services", "SYSTEM", RED);
     }
 }

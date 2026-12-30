@@ -14,5 +14,7 @@ void print_char(char c);
 void print(const char *text);
 void print_ln(const char *text);
 void debug(const char *message, const char *caption, unsigned int color);
+void new_line(void);
+void backspace(void);
 
 #endif
