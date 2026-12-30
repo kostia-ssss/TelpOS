@@ -15,6 +15,19 @@ int string_compare(const char *c1, const char *c2)
     else return 1;
 }
 
+int string_compare_n(const char *c1, const char *c2, int n)
+{
+    int i = 0;
+    while (*c1 == *c2 && *c1 != '\0' && *c2 != '\0' && i < n)
+    {
+        c1++;
+        c2++;
+        i++;
+    }
+    if (*c1 == *c2 || i >= n) return 0;
+    else return 1;
+}
+
 void shell_init(void)
 {
     debug("TelpOS Shell initialized", "SHELL", CYAN);
@@ -58,7 +71,10 @@ void shell_parse_command(const char *command)
         print_ln("User controls own system, not system user.");
         print_ln("A custom operating system written in C.");
     }
-    
+    else if (string_compare_n(command, "echo ", 5) == 0)
+    {
+        print_ln(command + 5);
+    }
     else if (string_compare(command, "clear") == 0)
     {
         clear();
