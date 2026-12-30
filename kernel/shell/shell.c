@@ -1,8 +1,10 @@
 #include "shell.h"
 #include "../text.h"
+#include "../system/system.h"
 
 char input_buffer[128];
 int input_index = 0;
+struct EFI_RUNTIME_SERVICES *system_runtime_services;
 
 int string_compare(const char *c1, const char *c2)
 {
@@ -28,8 +30,9 @@ int string_compare_n(const char *c1, const char *c2, int n)
     else return 1;
 }
 
-void shell_init(void)
+void shell_init(struct EFI_RUNTIME_SERVICES *runtime_services)
 {
+    system_runtime_services = runtime_services;
     debug("TelpOS Shell initialized", "SHELL", CYAN);
     print("telpos> ");
 }
@@ -60,10 +63,15 @@ void shell_parse_command(const char *command)
         print_ln("version");
         print_ln("clear");
         print_ln("about");
+        print_ln("reboot");
     }
     else if (string_compare(command, "version") == 0)
     {
-        print_ln("Version: 0.3.1 Last updated: 30.12.2026");
+        print_ln("Version: 0.3.3 Last updated: 30.12.2026"); // TODO change versions regulary
+    }
+    else if (string_compare(command, "reboot") == 0)
+    {
+        system_reboot(system_runtime_services);
     }
     else if (string_compare(command, "about") == 0)
     {

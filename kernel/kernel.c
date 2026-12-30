@@ -10,11 +10,15 @@ UINTN total_usable_pages;
 
 void kernel_main(struct EFI_SYSTEM_TABLE *efi_system_table, EFI_HANDLE image_handle)
 {
+    if (efi_system_table == NULL) return;
     struct EFI_BOOT_SERVICES *boot_services = efi_system_table->BootServices;
+    if (boot_services == NULL) return;
     EFI_GET_MEMORY_MAP get_memory_map = boot_services->GetMemoryMap;
     EFI_EXIT_BOOT_SERVICES exit_boot_services = boot_services->ExitBootServices;
+    struct EFI_RUNTIME_SERVICES *runtime_services = efi_system_table->RuntimeServices;
+    if (runtime_services == NULL) return;
     int boot_services_exited = 0;
-    if (get_memory_map != NULL && exit_boot_services != NULL)
+    if (get_memory_map != NULL && exit_boot_services != NULL && runtime_services->ResetSystem != NULL)
     {
         EFI_ALLOCATE_PAGES allocate_pages = boot_services->AllocatePages;
         UINTN memory_map_size = 0;
@@ -74,7 +78,7 @@ void kernel_main(struct EFI_SYSTEM_TABLE *efi_system_table, EFI_HANDLE image_han
         print_ln("Welcome to TelpOS!");
         debug("Successfully exited Boot Services", "SYSTEM", BLUE);
         debug("Initialized keyboard input", "SYSTEM", BLUE);
-        shell_init();
+        shell_init(runtime_services);
 
         while (1)
         {

@@ -31,20 +31,12 @@ struct EFI_TABLE_HEADER
     UINT32 HeaderReserved;
 };
 
-
-struct EFI_SYSTEM_TABLE
+enum EFI_RESET_TYPE
 {
-    struct EFI_TABLE_HEADER Hdr;
-    CHAR16 *FirmwareVendor;
-    UINT32 FirmwareRevision;
-    EFI_HANDLE ConsoleInHandle;
-    void *ConIn;
-    EFI_HANDLE ConsoleOutHandle;
-    void *ConOut;
-    EFI_HANDLE StandardErrorHandle;
-    void *StdErr;
-    void *RuntimeServices;
-    void *BootServices;
+    EfiResetCold,
+    EfiResetWarm,
+    EfiResetShutdown,
+    EfiResetPlatformSpecific,
 };
 
 struct EFI_MEMORY_DESCRIPTOR
@@ -63,6 +55,29 @@ typedef EFI_STATUS (*EFI_FREE_PAGES)(EFI_PHYSICAL_ADDRESS Memory, UINTN Pages);
 typedef EFI_STATUS (*EFI_GET_MEMORY_MAP)(UINTN *MemoryMapSize, struct EFI_MEMORY_DESCRIPTOR *MemoryMap, 
                     UINTN *MapKey, UINTN *DescriptorSize, UINT32 *DescriptorVersion);
 typedef EFI_STATUS (*EFI_EXIT_BOOT_SERVICES)(EFI_HANDLE ImageHandle, UINTN MapKey);
+typedef void (*EFI_RESET_SYSTEM)(enum EFI_RESET_TYPE ResetType, EFI_STATUS ResetStatus, UINTN DataSize, CHAR16 *ResetData);
+
+struct EFI_RUNTIME_SERVICES
+{
+    struct EFI_TABLE_HEADER Hdr;
+    void *Reserved[10];
+    EFI_RESET_SYSTEM ResetSystem;
+};
+
+struct EFI_SYSTEM_TABLE
+{
+    struct EFI_TABLE_HEADER Hdr;
+    CHAR16 *FirmwareVendor;
+    UINT32 FirmwareRevision;
+    EFI_HANDLE ConsoleInHandle;
+    void *ConIn;
+    EFI_HANDLE ConsoleOutHandle;
+    void *ConOut;
+    EFI_HANDLE StandardErrorHandle;
+    void *StdErr;
+    struct EFI_RUNTIME_SERVICES *RuntimeServices;
+    void *BootServices;
+};
 
 struct EFI_BOOT_SERVICES
 {
@@ -122,6 +137,21 @@ _Static_assert(
 );
 _Static_assert(
     offsetof(struct EFI_BOOT_SERVICES, ExitBootServices) == 0xE8,
+    "Incorrect FirmwareVendor offset"
+);
+
+_Static_assert(
+    offsetof(struct EFI_SYSTEM_TABLE, RuntimeServices) == 0x58,
+    "Incorrect FirmwareVendor offset"
+);
+
+_Static_assert(
+    offsetof(struct EFI_RUNTIME_SERVICES, ResetSystem) == 0x68,
+    "Incorrect FirmwareVendor offset"
+);
+
+_Static_assert(
+    sizeof(struct EFI_RUNTIME_SERVICES) == 0x70,
     "Incorrect FirmwareVendor offset"
 );
 
