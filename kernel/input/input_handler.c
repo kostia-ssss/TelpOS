@@ -1,7 +1,9 @@
 #include "input_handler.h"
 #include "keyboard.h"
 #include "../text.h"
+#include "../draw.h"
 #include "mouse.h"
+#include "../colors.h"
 
 void input_handler_update(void)
 {
@@ -9,7 +11,6 @@ void input_handler_update(void)
     if (key == KEY_BACKSPACE)
     {
         backspace();
-        return;
     }
     char c = keyboard_to_ascii(key);
     if (c != '\0') {
@@ -17,5 +18,8 @@ void input_handler_update(void)
         else print_char(c);
     }
 
-    mouse_packet_read();
+    if (mouse_packet_read()) {
+        draw_circle(mouse.x, mouse.y, 5, WHITE);
+        cursor_drawn = 1;
+    }
 }

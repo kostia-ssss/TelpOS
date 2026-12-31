@@ -6,6 +6,12 @@ struct MouseState mouse;
 unsigned char mouse_config;
 unsigned char mouse_packet_index = 0;
 unsigned char mouse_packet_buffer[3];
+int old_mouse_x;
+int old_mouse_y;
+int saved_cursor_x;
+int saved_cursor_y;
+int cursor_drawn = 0;
+unsigned int saved_pixels[11][11];
 
 int mouse_ready(void) 
 {
@@ -99,17 +105,59 @@ int mouse_packet_read(void)
         bytes = mouse_packet_buffer[2];
         mouse.delta_y = bytes;
 
+        if (cursor_drawn == 1) {
+            mouse_restore_background();
+            cursor_drawn = 0;
+        }
+
+        old_mouse_x = mouse.x;
+        old_mouse_y = mouse.y;
+
         mouse.x += mouse.delta_x;
         mouse.y -= mouse.delta_y;
+
+        int cursor_x0;
+        int cursor_y0;
 
         if (mouse.x < 0) mouse.x = 0;
         if (mouse.x >= screen_width) mouse.x = screen_width - 1;
         if (mouse.y < 0) mouse.y = 0;
         if (mouse.y >= screen_height) mouse.y = screen_height - 1;
+
+        if (mouse.x < 5) cursor_x0 = 0;
+        else cursor_x0 = mouse.x - 5;
+        if (mouse.y < 5) cursor_y0 = 0;
+        else cursor_y0 = mouse.y - 5;
+
+        if (cursor_x0 + 11 > screen_width) cursor_x0 = screen_width - 11;
+        if (cursor_y0 + 11 > screen_height) cursor_y0 = screen_height - 11;
+
+        saved_cursor_x = cursor_x0;
+        saved_cursor_y = cursor_y0;
+
+        for (int y = 0; y < 11; y++)
+        {
+            for (int x = 0; x < 11; x++)
+            {
+                saved_pixels[y][x] = framebuffer[(cursor_y0 + y)*pixels_per_scanline + (cursor_x0 + x)];
+            }
+        }
+
         return 1;
     }
 
     return 0;
+}
+
+void mouse_restore_background(void)
+{
+    for (int y = 0; y < 11; y++)
+    {
+        for (int x = 0; x < 11; x++)
+        {
+            framebuffer[(saved_cursor_y + y)*pixels_per_scanline + (saved_cursor_x + x)] = saved_pixels[y][x];
+        }
+    }
 }
 
 void mouse_init(void)

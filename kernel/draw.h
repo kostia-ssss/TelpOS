@@ -5,6 +5,8 @@
 
 extern unsigned int screen_width;
 extern unsigned int screen_height;
+extern unsigned int pixels_per_scanline;
+extern unsigned int *framebuffer;
 
 void init_framebuffer(unsigned int *fb, unsigned int width, unsigned int height, unsigned int px_per_scanline);
 void put_pixel(unsigned int x, unsigned int y, unsigned int color);
