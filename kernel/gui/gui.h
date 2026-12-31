@@ -10,6 +10,8 @@ struct Window
     unsigned int color;
     const char *title;
     unsigned int title_bar_color;
+    unsigned int close_button_color;
+    int is_open;
 };
 
 void gui_init(void);
