@@ -37,13 +37,13 @@ void draw_rect(unsigned int x, unsigned int y, unsigned int w, unsigned int h, u
     }
 }
 
-void draw_rect_outline(unsigned int x, unsigned int y, unsigned int w, unsigned int h, unsigned int color)
+void draw_rect_outline(unsigned int x, unsigned int y, unsigned int w, unsigned int h, unsigned int color, unsigned int line_width)
 {
     for (int j = y; j < y + h; j++)
     {
         for (int i = x; i < x + w; i++)
         {
-            if (!((j > y && j < y + h - 1) && (i > x && i < x + w - 1)))
+            if (!((j > y + line_width && j < y + h - line_width - 1) && (i > x + line_width && i < x + w - line_width - 1)))
             {
                 put_pixel(i, j, color);
             }

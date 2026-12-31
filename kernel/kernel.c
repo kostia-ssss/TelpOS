@@ -4,6 +4,7 @@
 #include "draw.h"
 #include "colors.h"
 #include "input/input_handler.h"
+#include "gui/gui.h"
 
 UINTN total_usable_pages;
 
@@ -73,6 +74,8 @@ void kernel_main(struct EFI_SYSTEM_TABLE *efi_system_table, EFI_HANDLE image_han
         print_ln("Welcome to TelpOS!");
         debug("Successfully exited Boot Services", "SYSTEM", BLUE);
         debug("Initialized keyboard input", "SYSTEM", BLUE);
+
+        gui_init();
 
         while (1)
         {
