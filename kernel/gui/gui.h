@@ -8,6 +8,8 @@ struct Window
     unsigned int width;
     unsigned int height;
     unsigned int color;
+    const char *title;
+    unsigned int title_bar_color;
 };
 
 void gui_init(void);
