@@ -1,0 +1,35 @@
+#ifndef MOUSE_H
+#define MOUSE_H
+
+#define MOUSE_COMMAND_PORT 0x64
+#define MOUSE_ENABLE_AUX 0xA8
+#define MOUSE_WRITE_AUX 0xD4
+
+struct MouseState
+{
+    int x;
+    int y;
+    int delta_x;
+    int delta_y;
+    unsigned char buttons;
+};
+
+struct MousePacket
+{
+    unsigned char flags;
+    unsigned char x;
+    unsigned char y;
+};
+
+extern struct MouseState mouse;
+extern unsigned char mouse_config;
+
+int mouse_packet_read(void);
+void mouse_init(void);
+int mouse_ready(void);
+int mouse_read(void);
+int mouse_wait_write(void);
+int mouse_wait_aux_read(void);
+int mouse_write(unsigned char value);
+
+#endif

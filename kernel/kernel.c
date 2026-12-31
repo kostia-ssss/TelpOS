@@ -4,6 +4,7 @@
 #include "draw.h"
 #include "colors.h"
 #include "input/input_handler.h"
+#include "input/mouse.h"
 
 UINTN total_usable_pages;
 
@@ -74,6 +75,7 @@ void kernel_main(struct EFI_SYSTEM_TABLE *efi_system_table, EFI_HANDLE image_han
         debug("Successfully exited Boot Services", "SYSTEM", BLUE);
         debug("Initialized keyboard input", "SYSTEM", BLUE);
 
+        mouse_init();
         while (1)
         {
             input_handler_update();

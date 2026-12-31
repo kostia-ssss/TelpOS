@@ -1,6 +1,7 @@
 #include "input_handler.h"
 #include "keyboard.h"
 #include "../text.h"
+#include "mouse.h"
 
 void input_handler_update(void)
 {
@@ -15,4 +16,6 @@ void input_handler_update(void)
         if (c == '\n') new_line();
         else print_char(c);
     }
+
+    mouse_packet_read();
 }
