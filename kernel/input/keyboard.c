@@ -197,7 +197,7 @@ enum KeyCode keyboard_read(void)
         if (extended_scancode == 1) {
             extended_scancode = 0;
             if (keyboard_is_release(scancode)) return KEY_NONE;
-            debug("Arrow pressed!", "INPUT", YELLOW);
+            debug("Arrow pressed!", "INPUT", ORANGE);
             return extended_key_table[scancode];
         }
         if (scancode == 0x2A) { 

@@ -33,7 +33,7 @@ int string_compare_n(const char *c1, const char *c2, int n)
 void shell_init(struct EFI_RUNTIME_SERVICES *runtime_services)
 {
     system_runtime_services = runtime_services;
-    debug("TelpOS Shell initialized", "SHELL", CYAN);
+    debug("TelpOS Shell initialized", "SHELL", LIGHT_BLUE);
     print("telpos> ");
 }
 
@@ -58,16 +58,16 @@ void shell_parse_command(const char *command)
     if (string_compare(command, "") == 0) return;
     else if (string_compare(command, "help") == 0)
     {
-        print_ln("Available commands: ");
-        print_ln("help");
-        print_ln("version");
-        print_ln("clear");
-        print_ln("about");
-        print_ln("reboot");
+        print_ln_color("Available commands: ", DARK_GREEN);
+        print_ln_color("help", LIME);
+        print_ln_color("version", TURQUOISE);
+        print_ln_color("clear", LIME);
+        print_ln_color("about", TURQUOISE);
+        print_ln_color("reboot", LIME);
     }
     else if (string_compare(command, "version") == 0)
     {
-        print_ln("Version: 0.3.3 Last updated: 30.12.2026"); // TODO change versions regulary
+        print_ln("Version: 0.3.4 Last updated: 01.01.2027"); // TODO change versions regulary
     }
     else if (string_compare(command, "reboot") == 0)
     {
@@ -89,8 +89,8 @@ void shell_parse_command(const char *command)
     }
     else
     {
-        print_color(command, RED);
-        print_ln_color(" is not recognizable command! Type 'help' to see available commands", RED);
+        print_color(command, LIGHT_RED);
+        print_ln_color(" is not recognizable command! Type 'help' to see available commands", LIGHT_RED);
     }
 }
 

@@ -72,12 +72,12 @@ void kernel_main(struct EFI_SYSTEM_TABLE *efi_system_table, EFI_HANDLE image_han
         }
     }
 
-    clear_screen(0x00000000);
+    clear_screen(BLACK);
     if (boot_services_exited)
     {
         print_ln("Welcome to TelpOS!");
-        debug("Successfully exited Boot Services", "SYSTEM", BLUE);
-        debug("Initialized keyboard input", "SYSTEM", BLUE);
+        debug("Successfully exited Boot Services", "SYSTEM", DARK_BLUE);
+        debug("Initialized keyboard input", "SYSTEM", DARK_BLUE);
         shell_init(runtime_services);
 
         while (1)
@@ -87,6 +87,6 @@ void kernel_main(struct EFI_SYSTEM_TABLE *efi_system_table, EFI_HANDLE image_han
     }
     else
     {
-        debug("Failed exiting Boot Services", "SYSTEM", RED);
+        debug("Failed exiting Boot Services", "SYSTEM", LIGHT_RED);
     }
 }
