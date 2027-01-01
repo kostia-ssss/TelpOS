@@ -1,6 +1,9 @@
 #include "input_handler.h"
 #include "keyboard.h"
 #include "../text.h"
+#include "../draw.h"
+#include "mouse.h"
+#include "../colors.h"
 
 void input_handler_update(void)
 {
@@ -8,11 +11,15 @@ void input_handler_update(void)
     if (key == KEY_BACKSPACE)
     {
         backspace();
-        return;
     }
     char c = keyboard_to_ascii(key);
     if (c != '\0') {
         if (c == '\n') new_line();
         else print_char(c);
+    }
+
+    if (mouse_packet_read()) {
+        draw_cursor(cursor_draw_x, cursor_draw_y);
+        cursor_drawn = 1;
     }
 }

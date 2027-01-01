@@ -153,7 +153,8 @@ char shift_to_ascii[KEY_COUNT] =
 
 int keyboard_ready(void)
 {
-    return inb(KEYBOARD_STATUS_PORT) & 1;
+    int status = inb(KEYBOARD_STATUS_PORT);
+    return (status & 1) && !(status & 1 << 5);
 }
 
 int keyboard_read_scancode(void)
