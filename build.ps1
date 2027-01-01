@@ -35,7 +35,7 @@ if ($LASTEXITCODE -ne 0) { exit 1 }
 if ($LASTEXITCODE -ne 0) { exit 1 }
 
 # Mouse
-& $CLANG -target x86_64-pc-win32-coff -ffreestanding -fno-stack-protector -mno-stack-protector -mno-red-zone -c kernel/input/mouse.c -o mouse.obj
+& $CLANG -target x86_64-pc-win32-coff -ffreestanding -fno-stack-protector -fno-stack-protector -mno-red-zone -c kernel/input/mouse.c -o mouse.obj
 if ($LASTEXITCODE -ne 0) { exit 1 }
 
 # Link
