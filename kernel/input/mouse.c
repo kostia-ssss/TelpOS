@@ -1,6 +1,7 @@
 #include "mouse.h"
 #include "io.h"
 #include "../draw.h"
+#include "../colors.h"
 
 struct MouseState mouse;
 unsigned char mouse_config;
@@ -11,7 +12,30 @@ int old_mouse_y;
 int saved_cursor_x;
 int saved_cursor_y;
 int cursor_drawn = 0;
-unsigned int saved_pixels[11][11];
+int cursor_draw_x;
+int cursor_draw_y;
+unsigned int saved_pixels[17][16];
+
+const unsigned short cursor[17] = 
+{
+    0b1000000000000000,
+    0b1100000000000000,
+    0b1010000000000000,
+    0b1001000000000000,
+    0b1000100000000000,
+    0b1000010000000000,
+    0b1000001000000000,
+    0b1000000100000000,
+    0b1000000010000000,
+    0b1000000001000000,
+    0b1000001111100000,
+    0b1001001000000000,
+    0b1010100100000000,
+    0b1100100100000000,
+    0b1000010010000000,
+    0b0000010010000000,
+    0b0000001100000000,
+};
 
 int mouse_ready(void) 
 {
@@ -124,20 +148,21 @@ int mouse_packet_read(void)
         if (mouse.y < 0) mouse.y = 0;
         if (mouse.y >= screen_height) mouse.y = screen_height - 1;
 
-        if (mouse.x < 5) cursor_x0 = 0;
-        else cursor_x0 = mouse.x - 5;
-        if (mouse.y < 5) cursor_y0 = 0;
-        else cursor_y0 = mouse.y - 5;
+        cursor_x0 = mouse.x;
+        cursor_y0 = mouse.y;
 
-        if (cursor_x0 + 11 > screen_width) cursor_x0 = screen_width - 11;
-        if (cursor_y0 + 11 > screen_height) cursor_y0 = screen_height - 11;
+        if (cursor_x0 + 16 > screen_width) cursor_x0 = screen_width - 16;
+        if (cursor_y0 + 17 > screen_height) cursor_y0 = screen_height - 17;
+
+        cursor_draw_x = cursor_x0;
+        cursor_draw_y = cursor_y0;
 
         saved_cursor_x = cursor_x0;
         saved_cursor_y = cursor_y0;
 
-        for (int y = 0; y < 11; y++)
+        for (int y = 0; y < 17; y++)
         {
-            for (int x = 0; x < 11; x++)
+            for (int x = 0; x < 16; x++)
             {
                 saved_pixels[y][x] = framebuffer[(cursor_y0 + y)*pixels_per_scanline + (cursor_x0 + x)];
             }
@@ -149,11 +174,25 @@ int mouse_packet_read(void)
     return 0;
 }
 
+void draw_cursor(unsigned int x, unsigned int y)
+{
+    for (int row = 0; row < 17; row++)
+    {
+        for (int col = 0; col < 16; col++)
+        {
+            if (cursor[row] & (1u << (15 - col)))
+            {
+                put_pixel(x + col, y + row, WHITE);
+            }
+        }
+    }
+}
+
 void mouse_restore_background(void)
 {
-    for (int y = 0; y < 11; y++)
+    for (int y = 0; y < 17; y++)
     {
-        for (int x = 0; x < 11; x++)
+        for (int x = 0; x < 16; x++)
         {
             framebuffer[(saved_cursor_y + y)*pixels_per_scanline + (saved_cursor_x + x)] = saved_pixels[y][x];
         }

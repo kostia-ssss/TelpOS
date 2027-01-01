@@ -19,7 +19,7 @@ void input_handler_update(void)
     }
 
     if (mouse_packet_read()) {
-        draw_circle(mouse.x, mouse.y, 5, WHITE);
+        draw_cursor(cursor_draw_x, cursor_draw_y);
         cursor_drawn = 1;
     }
 }
