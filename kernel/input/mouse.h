@@ -36,6 +36,7 @@ int mouse_read(void);
 int mouse_wait_write(void);
 int mouse_wait_aux_read(void);
 int mouse_write(unsigned char value);
+void mouse_save_background(void);
 void mouse_restore_background(void);
 void draw_cursor(unsigned int x, unsigned int y);
 

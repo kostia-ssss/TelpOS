@@ -160,14 +160,6 @@ int mouse_packet_read(void)
         saved_cursor_x = cursor_x0;
         saved_cursor_y = cursor_y0;
 
-        for (int y = 0; y < 17; y++)
-        {
-            for (int x = 0; x < 16; x++)
-            {
-                saved_pixels[y][x] = framebuffer[(cursor_y0 + y)*pixels_per_scanline + (cursor_x0 + x)];
-            }
-        }
-
         return 1;
     }
 
@@ -184,6 +176,17 @@ void draw_cursor(unsigned int x, unsigned int y)
             {
                 put_pixel(x + col, y + row, WHITE);
             }
+        }
+    }
+}
+
+void mouse_save_background(void)
+{
+    for (int y = 0; y < 17; y++)
+    {
+        for (int x = 0; x < 16; x++)
+        {
+            saved_pixels[y][x] = framebuffer[(saved_cursor_y + y)*pixels_per_scanline + (saved_cursor_x + x)];
         }
     }
 }

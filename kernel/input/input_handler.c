@@ -4,6 +4,7 @@
 #include "../draw.h"
 #include "mouse.h"
 #include "../colors.h"
+#include "../gui/gui.h"
 
 void input_handler_update(void)
 {
@@ -19,6 +20,8 @@ void input_handler_update(void)
     }
 
     if (mouse_packet_read()) {
+        gui_update(mouse);
+        mouse_save_background();
         draw_cursor(cursor_draw_x, cursor_draw_y);
         cursor_drawn = 1;
     }
