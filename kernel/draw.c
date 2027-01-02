@@ -1,15 +1,10 @@
 #include "draw.h"
+#include "utils/math.h"
 
 unsigned int *framebuffer;
 unsigned int screen_width;
 unsigned int screen_height;
 unsigned int pixels_per_scanline;
-
-int abs(int n) 
-{
-    if (n >= 0) return n;
-    else return -n;
-}
 
 void init_framebuffer(unsigned int *fb, unsigned int width, unsigned int height, unsigned int px_per_scanline)
 {
@@ -53,8 +48,8 @@ void draw_rect_outline(unsigned int x, unsigned int y, unsigned int w, unsigned 
 
 void draw_line(unsigned int x1, unsigned int y1, unsigned int x2, unsigned int y2, unsigned int color)
 {
-    int dx = abs((int)x2 - (int)x1);
-    int dy = abs((int)y2 - (int)y1);
+    int dx = telpos_abs((int)x2 - (int)x1);
+    int dy = telpos_abs((int)y2 - (int)y1);
     int error = dx - dy;
     
     int sx, sy;

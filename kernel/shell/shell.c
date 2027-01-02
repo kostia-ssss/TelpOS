@@ -5,6 +5,7 @@
 char input_buffer[128];
 int input_index = 0;
 struct EFI_RUNTIME_SERVICES *system_runtime_services;
+const char *version = "0.3.5"; // TODO change versions regulary
 
 int string_compare(const char *c1, const char *c2)
 {
@@ -34,7 +35,10 @@ void shell_init(struct EFI_RUNTIME_SERVICES *runtime_services)
 {
     system_runtime_services = runtime_services;
     debug("TelpOS Shell initialized", "SHELL", LIGHT_BLUE);
-    print("telpos> ");
+    print_ln("Welcome to TelpOS!");
+    print("TelpOS shell version: ");
+    print_ln_color(version, GOLD);
+    print("telpos ~ > ");
 }
 
 void shell_handle_char(char c)
@@ -58,16 +62,26 @@ void shell_parse_command(const char *command)
     if (string_compare(command, "") == 0) return;
     else if (string_compare(command, "help") == 0)
     {
-        print_ln_color("Available commands: ", DARK_GREEN);
-        print_ln_color("help", LIME);
-        print_ln_color("version", TURQUOISE);
-        print_ln_color("clear", LIME);
-        print_ln_color("about", TURQUOISE);
-        print_ln_color("reboot", LIME);
+        print_ln_color("===AVAILABLE COMMANDS===", DARK_GREEN);
+        print_color("help", LIME);
+        print_ln_color(" - shows commands", GOLD);
+        print_color("version", TURQUOISE);
+        print_ln_color(" - shows version of shell", ORANGE);
+        print_color("clear", LIME);
+        print_ln_color(" - clears screen", GOLD);
+        print_color("about", TURQUOISE);
+        print_ln_color(" - shows info about TelpOS", ORANGE);
+        print_color("reboot", LIME);
+        print_ln_color(" - reboots system", GOLD);
+        print_color("echo", TURQUOISE);
+        print_ln_color(" - prints text", ORANGE);
     }
     else if (string_compare(command, "version") == 0)
     {
-        print_ln("Version: 0.3.4 Last updated: 01.01.2027"); // TODO change versions regulary
+        print("Version: ");
+        print_color(version, GOLD);
+        print(" Last updated: ");
+        print_ln_color("02.01.2027", GOLD);
     }
     else if (string_compare(command, "reboot") == 0)
     {
@@ -100,5 +114,5 @@ void shell_handle_enter(void)
     new_line();
     shell_parse_command(input_buffer);
     input_index = 0;
-    print("telpos> ");
+    print("telpos ~ > ");
 }
