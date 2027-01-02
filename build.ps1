@@ -39,8 +39,11 @@ if ($LASTEXITCODE -ne 0) { exit 1 }
 & $CLANG -target x86_64-pc-win32-coff -ffreestanding -fno-stack-protector -mno-red-zone -c kernel/utils/math.c -o math.obj
 if ($LASTEXITCODE -ne 0) { exit 1 }
 
+& $CLANG -target x86_64-pc-win32-coff -ffreestanding -fno-stack-protector -mno-red-zone -c kernel/utils/conversion.c -o conversion.obj
+if ($LASTEXITCODE -ne 0) { exit 1 }
+
 # Link
-& $LLD /subsystem:efi_application /entry:efi_main /out:BOOTX64.EFI boot.obj kernel.obj draw.obj text.obj letters.obj keyboard.obj io.obj input_handler.obj shell.obj system.obj math.obj
+& $LLD /subsystem:efi_application /entry:efi_main /out:BOOTX64.EFI boot.obj kernel.obj draw.obj text.obj letters.obj keyboard.obj io.obj input_handler.obj shell.obj system.obj math.obj conversion.obj
 
 # Copy
 Copy-Item ".\BOOTX64.EFI" ".\build\EFI\BOOT\BOOTX64.EFI" -Force

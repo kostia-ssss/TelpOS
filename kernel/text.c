@@ -82,6 +82,15 @@ void print_ln(const char *text)
     print_ln_color(text, 0xFFFFFF);
 }
 
+void print_spaces(int count)
+{
+    for (int i = 0; i < count; i++)
+    {
+        print_char(' ');
+    }
+    
+}
+
 void backspace(void)
 {
     if (cursor_x <= 0) return;

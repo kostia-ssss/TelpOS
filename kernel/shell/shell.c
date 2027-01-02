@@ -1,11 +1,15 @@
 #include "shell.h"
 #include "../text.h"
+#include "../utils/conversion.h"
 #include "../system/system.h"
 
 char input_buffer[128];
 int input_index = 0;
 struct EFI_RUNTIME_SERVICES *system_runtime_services;
-const char *version = "0.3.5"; // TODO change versions regulary
+const char *version = "0.3.6"; // TODO change versions regulary
+extern UINTN total_usable_pages;
+UINTN bytes;
+UINTN MiB;
 
 int string_compare(const char *c1, const char *c2)
 {
@@ -34,6 +38,8 @@ int string_compare_n(const char *c1, const char *c2, int n)
 void shell_init(struct EFI_RUNTIME_SERVICES *runtime_services)
 {
     system_runtime_services = runtime_services;
+    bytes = total_usable_pages * 4096;
+    MiB = bytes / 1048576;
     debug("TelpOS Shell initialized", "SHELL", LIGHT_BLUE);
     print_ln("Welcome to TelpOS!");
     print("TelpOS shell version: ");
@@ -75,6 +81,8 @@ void shell_parse_command(const char *command)
         print_ln_color(" - reboots system", GOLD);
         print_color("echo", TURQUOISE);
         print_ln_color(" - prints text", ORANGE);
+        print_color("sysinfo", LIME);
+        print_ln_color(" - shows system info", GOLD);
     }
     else if (string_compare(command, "version") == 0)
     {
@@ -100,6 +108,26 @@ void shell_parse_command(const char *command)
     else if (string_compare(command, "clear") == 0)
     {
         clear();
+    }
+    else if (string_compare(command, "sysinfo") == 0)
+    {
+        char res[32];
+        print_color("OS:", LIGHT_RED);
+        print_spaces(14 - 3);
+        print_ln("TelpOS");
+
+        print_color("Shell version:", LIGHT_RED);
+        print_spaces(14 - 13);
+        print_ln(version);
+
+        print_color("Memory:", LIGHT_RED);
+        print_spaces(14 - 7);
+        print(telpos_uintn_to_str(MiB, res));
+        print_ln(" MB");
+
+        print_color("Architecture:", LIGHT_RED);
+        print_spaces(14 - 13);
+        print_ln("x86_64");
     }
     else
     {
