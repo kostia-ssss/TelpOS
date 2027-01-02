@@ -1,15 +1,10 @@
 #include "draw.h"
+#include "utils/math.h"
 
 unsigned int *framebuffer;
 unsigned int screen_width;
 unsigned int screen_height;
 unsigned int pixels_per_scanline;
-
-int abs(int n) 
-{
-    if (n >= 0) return n;
-    else return -n;
-}
 
 void init_framebuffer(unsigned int *fb, unsigned int width, unsigned int height, unsigned int px_per_scanline)
 {
